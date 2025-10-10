@@ -29,9 +29,9 @@ Parameters
  <li><span class="li-head">state</span> The state of the module. "present" means update the resource. This resource can't be deleted, and does not support "absent" state.<span class="li-normal">type: str</span><span class="li-normal">choices: ['present', 'absent']</span><span class="li-normal">default: present</span></li>
  <li><span class="li-head">force_behavior</span> Specify this option to force the method to use to interact with the resource.<span class="li-normal">type: str</span><span class="li-normal">choices: ['none', 'read', 'create', 'update', 'delete']</span><span class="li-normal">default: none</span></li>
  <li><span class="li-head">bypass_validation</span> Bypass validation of the module.<span class="li-normal">type: bool</span><span class="li-normal">default: False</span></li>
- <li><span class="li-head">params</span> The parameters of the module.<span class="li-required">[Required]</span><span class="li-normal">type: dict</span> <ul class="ul-self"> <li><span class="li-head">primaryKey</span> <span class="li-required">[Required]</span><span class="li-normal">type: str</span></li>
- <li><span class="li-head">adUserIds</span> <span class="li-normal">type: list</span><span class="li-normal">elements: int</span></li>
- <li><span class="li-head">groupIds</span> <span class="li-normal">type: list</span><span class="li-normal">elements: int</span></li>
+ <li><span class="li-head">params</span> The parameters of the module.<span class="li-required">[Required]</span><span class="li-normal">type: dict</span> <ul class="ul-self"> <li><span class="li-head">primary_key</span> <span class="li-required">[Required]</span><span class="li-normal">type: str</span></li>
+ <li><span class="li-head">ad_user_ids</span> <span class="li-normal">type: list</span><span class="li-normal">elements: int</span></li>
+ <li><span class="li-head">group_ids</span> <span class="li-normal">type: list</span><span class="li-normal">elements: int</span></li>
  </ul></li>
  </ul>
 
@@ -46,20 +46,20 @@ Examples
     hosts: fortisase
     gather_facts: false
     vars:
-      primaryKey: "policy1"
+      primary_key: "policy1"
     tasks:
       - name: Create a new endpoint profile, do nothing if the endpoint profile already exists
         fortinet.fortisase.endpoint_policies:
           state: present
           params:
-            primaryKey: "{{ primaryKey }}"
+            primary_key: "{{ primary_key }}"
             enabled: true
       - name: Update group ad user profile
         fortinet.fortisase.endpoint_group_ad_user_profiles:
           params:
-            primaryKey: "{{ primaryKey }}"
-            adUserIds: []
-            groupIds: []
+            primary_key: "{{ primary_key }}"
+            ad_user_ids: []
+            group_ids: []
   
 
 

@@ -30,24 +30,24 @@ Parameters
  <li><span class="li-head">force_behavior</span> Specify this option to force the method to use to interact with the resource.<span class="li-normal">type: str</span><span class="li-normal">choices: ['none', 'read', 'create', 'update', 'delete']</span><span class="li-normal">default: none</span></li>
  <li><span class="li-head">bypass_validation</span> Bypass validation of the module.<span class="li-normal">type: bool</span><span class="li-normal">default: False</span></li>
  <li><span class="li-head">params</span> The parameters of the module.<span class="li-required">[Required]</span><span class="li-normal">type: dict</span> <ul class="ul-self"> <li><span class="li-head">direction</span> <span class="li-required">[Required]</span><span class="li-normal">type: str</span></li>
- <li><span class="li-head">primaryKey</span> <span class="li-required">[Required]</span><span class="li-normal">type: str</span></li>
- <li><span class="li-head">applicationCategoryControls</span> <span class="li-normal">type: list</span><span class="li-normal">elements: dict</span> <ul class="ul-self"> <li><span class="li-head">action</span> <span class="li-normal">type: str</span><span class="li-normal">choices: ['allow', 'block', 'monitor']</span></li>
- <li><span class="li-head">category</span> <span class="li-normal">type: dict</span> <ul class="ul-self"> <li><span class="li-head">primaryKey</span> <span class="li-normal">type: str</span></li>
+ <li><span class="li-head">primary_key</span> <span class="li-required">[Required]</span><span class="li-normal">type: str</span></li>
+ <li><span class="li-head">application_category_controls</span> <span class="li-normal">type: list</span><span class="li-normal">elements: dict</span> <ul class="ul-self"> <li><span class="li-head">action</span> <span class="li-normal">type: str</span><span class="li-normal">choices: ['allow', 'block', 'monitor']</span></li>
+ <li><span class="li-head">category</span> <span class="li-normal">type: dict</span> <ul class="ul-self"> <li><span class="li-head">primary_key</span> <span class="li-normal">type: str</span></li>
  <li><span class="li-head">datasource</span> <span class="li-normal">type: str</span></li>
  </ul></li>
  </ul></li>
- <li><span class="li-head">applicationControls</span> <span class="li-normal">type: list</span><span class="li-normal">elements: dict</span> <ul class="ul-self"> <li><span class="li-head">action</span> <span class="li-normal">type: str</span><span class="li-normal">choices: ['allow', 'block', 'monitor']</span></li>
- <li><span class="li-head">applications</span> <span class="li-normal">type: list</span><span class="li-normal">elements: dict</span> <ul class="ul-self"> <li><span class="li-head">primaryKey</span> <span class="li-normal">type: str</span></li>
+ <li><span class="li-head">application_controls</span> <span class="li-normal">type: list</span><span class="li-normal">elements: dict</span> <ul class="ul-self"> <li><span class="li-head">action</span> <span class="li-normal">type: str</span><span class="li-normal">choices: ['allow', 'block', 'monitor']</span></li>
+ <li><span class="li-head">applications</span> <span class="li-normal">type: list</span><span class="li-normal">elements: dict</span> <ul class="ul-self"> <li><span class="li-head">primary_key</span> <span class="li-normal">type: str</span></li>
  <li><span class="li-head">datasource</span> <span class="li-normal">type: str</span></li>
  </ul></li>
  </ul></li>
- <li><span class="li-head">unknownApplicationAction</span> <span class="li-normal">type: str</span><span class="li-normal">choices: ['allow', 'block', 'monitor']</span></li>
- <li><span class="li-head">networkProtocolEnforcement</span> <span class="li-normal">type: str</span><span class="li-normal">choices: ['disable', 'enable']</span></li>
- <li><span class="li-head">networkProtocols</span> <span class="li-normal">type: list</span><span class="li-normal">elements: dict</span> <ul class="ul-self"> <li><span class="li-head">port</span> <span class="li-normal">type: int</span></li>
+ <li><span class="li-head">unknown_application_action</span> <span class="li-normal">type: str</span><span class="li-normal">choices: ['allow', 'block', 'monitor']</span></li>
+ <li><span class="li-head">network_protocol_enforcement</span> <span class="li-normal">type: str</span><span class="li-normal">choices: ['disable', 'enable']</span></li>
+ <li><span class="li-head">network_protocols</span> <span class="li-normal">type: list</span><span class="li-normal">elements: dict</span> <ul class="ul-self"> <li><span class="li-head">port</span> <span class="li-normal">type: int</span></li>
  <li><span class="li-head">action</span> <span class="li-normal">type: str</span><span class="li-normal">choices: ['block', 'monitor', 'pass']</span></li>
  <li><span class="li-head">services</span> <span class="li-normal">type: list</span><span class="li-normal">elements: str</span></li>
  </ul></li>
- <li><span class="li-head">blockNonDefaultPortApplications</span> <span class="li-normal">type: str</span><span class="li-normal">choices: ['disable', 'enable']</span></li>
+ <li><span class="li-head">block_non_default_port_applications</span> <span class="li-normal">type: str</span><span class="li-normal">choices: ['disable', 'enable']</span></li>
  </ul></li>
  </ul>
 
@@ -58,7 +58,7 @@ Examples
 
 .. code-block:: yaml
 
-  # To configure this resource, please disable proxy configuration.
+  # To configure this resource, please disable SWG Configuration.
   - name: Update security application control profile
     hosts: fortisase
     gather_facts: false
@@ -70,98 +70,98 @@ Examples
         fortinet.fortisase.security_profile_group:
           params:
             direction: "{{ direction }}"
-            primaryKey: "{{ profile_group }}"
+            primary_key: "{{ profile_group }}"
       - name: Update security application control profile
         fortinet.fortisase.security_application_control_profile:
           params:
             direction: "{{ direction }}"
-            primaryKey: "{{ profile_group }}"
-            applicationControls: []
-            blockNonDefaultPortApplications: "disable"
-            networkProtocolEnforcement: "disable"
-            networkProtocols: []
-            unknownApplicationAction: "monitor"
-            applicationCategoryControls:
+            primary_key: "{{ profile_group }}"
+            application_controls: []
+            block_non_default_port_applications: "disable"
+            network_protocol_enforcement: "disable"
+            network_protocols: []
+            unknown_application_action: "monitor"
+            application_category_controls:
               - action: allow
                 category:
                   datasource: security/application-categories
-                  primaryKey: P2P
+                  primary_key: P2P
               - action: allow
                 category:
                   datasource: security/application-categories
-                  primaryKey: VoIP
+                  primary_key: VoIP
               - action: allow
                 category:
                   datasource: security/application-categories
-                  primaryKey: Video/Audio
+                  primary_key: Video/Audio
               - action: allow
                 category:
                   datasource: security/application-categories
-                  primaryKey: Proxy
+                  primary_key: Proxy
               - action: allow
                 category:
                   datasource: security/application-categories
-                  primaryKey: Remote.Access
+                  primary_key: Remote.Access
               - action: allow
                 category:
                   datasource: security/application-categories
-                  primaryKey: Game
+                  primary_key: Game
               - action: allow
                 category:
                   datasource: security/application-categories
-                  primaryKey: General.Interest
+                  primary_key: General.Interest
               - action: allow
                 category:
                   datasource: security/application-categories
-                  primaryKey: Network.Service
+                  primary_key: Network.Service
               - action: allow
                 category:
                   datasource: security/application-categories
-                  primaryKey: Update
+                  primary_key: Update
               - action: allow
                 category:
                   datasource: security/application-categories
-                  primaryKey: Email
+                  primary_key: Email
               - action: allow
                 category:
                   datasource: security/application-categories
-                  primaryKey: Storage.Backup
+                  primary_key: Storage.Backup
               - action: allow
                 category:
                   datasource: security/application-categories
-                  primaryKey: Social.Media
+                  primary_key: Social.Media
               - action: allow
                 category:
                   datasource: security/application-categories
-                  primaryKey: Web.Client
+                  primary_key: Web.Client
               - action: allow
                 category:
                   datasource: security/application-categories
-                  primaryKey: Industrial
+                  primary_key: Industrial
               - action: allow
                 category:
                   datasource: security/application-categories
-                  primaryKey: Collaboration
+                  primary_key: Collaboration
               - action: allow
                 category:
                   datasource: security/application-categories
-                  primaryKey: Business
+                  primary_key: Business
               - action: allow
                 category:
                   datasource: security/application-categories
-                  primaryKey: Cloud.IT
+                  primary_key: Cloud.IT
               - action: allow
                 category:
                   datasource: security/application-categories
-                  primaryKey: Mobile
+                  primary_key: Mobile
               - action: allow
                 category:
                   datasource: security/application-categories
-                  primaryKey: Unknown Applications
+                  primary_key: Unknown Applications
               - action: allow
                 category:
                   datasource: security/application-categories
-                  primaryKey: GenAI
+                  primary_key: GenAI
   
 
 

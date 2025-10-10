@@ -29,8 +29,8 @@ Parameters
  <li><span class="li-head">state</span> The state of the module. "present" means create or update the resource, "absent" means delete the resource.<span class="li-normal">type: str</span><span class="li-normal">choices: ['present', 'absent']</span><span class="li-normal">default: present</span></li>
  <li><span class="li-head">force_behavior</span> Specify this option to force the method to use to interact with the resource.<span class="li-normal">type: str</span><span class="li-normal">choices: ['none', 'read', 'create', 'update', 'delete']</span><span class="li-normal">default: none</span></li>
  <li><span class="li-head">bypass_validation</span> Bypass validation of the module.<span class="li-normal">type: bool</span><span class="li-normal">default: False</span></li>
- <li><span class="li-head">params</span> The parameters of the module.<span class="li-required">[Required]</span><span class="li-normal">type: dict</span> <ul class="ul-self"> <li><span class="li-head">primaryKey</span> <span class="li-required">[Required]</span><span class="li-normal">type: str</span></li>
- <li><span class="li-head">activeServer</span> <span class="li-normal">type: str</span></li>
+ <li><span class="li-head">params</span> The parameters of the module.<span class="li-required">[Required]</span><span class="li-normal">type: dict</span> <ul class="ul-self"> <li><span class="li-head">primary_key</span> <span class="li-required">[Required]</span><span class="li-normal">type: str</span></li>
+ <li><span class="li-head">active_server</span> <span class="li-normal">type: str</span></li>
  <li><span class="li-head">status</span> <span class="li-normal">type: str</span><span class="li-normal">choices: ['connected', 'disconnected']</span></li>
  <li><span class="li-head">name</span> <span class="li-normal">type: str</span></li>
  <li><span class="li-head">server</span> <span class="li-normal">type: str</span></li>
@@ -43,7 +43,7 @@ Parameters
  <li><span class="li-head">password4</span> <span class="li-normal">type: str</span></li>
  <li><span class="li-head">server5</span> <span class="li-normal">type: str</span></li>
  <li><span class="li-head">password5</span> <span class="li-normal">type: str</span></li>
- <li><span class="li-head">sslTrustedCert</span> <span class="li-normal">type: str</span></li>
+ <li><span class="li-head">ssl_trusted_cert</span> <span class="li-normal">type: str</span></li>
  </ul></li>
  </ul>
 
@@ -58,23 +58,23 @@ Examples
     hosts: fortisase
     gather_facts: false
     vars:
-      primaryKey: "agent_example"
+      primary_key: "agent_example"
     tasks:
       - name: Create/Update Auth FSSO Agent
         fortinet.fortisase.auth_fsso_agents:
           state: present
           params:
-            primaryKey: "{{ primaryKey }}"
-            name: "{{ primaryKey }}"
+            primary_key: "{{ primary_key }}"
+            name: "{{ primary_key }}"
             server: "1.2.3.4"
             status: "disconnected"
             password: "password"
-            sslTrustedCert: "remote_ca_certs"
+            ssl_trusted_cert: "remote_ca_certs"
       - name: Delete Auth FSSO Agent
         fortinet.fortisase.auth_fsso_agents:
           state: absent
           params:
-            primaryKey: "{{ primaryKey }}"
+            primary_key: "{{ primary_key }}"
   
 
 
